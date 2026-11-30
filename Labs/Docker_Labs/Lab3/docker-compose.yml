@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mlops}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mlops}
+      POSTGRES_DB: ${POSTGRES_DB:-predictions}
+    volumes:
+      - pgdata:/var/lib/postgresql/data      # prediction log survives `down`
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mlops} -d ${POSTGRES_DB:-predictions}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  trainer:
+    build: ./trainer
+    environment:
+      N_ESTIMATORS: ${N_ESTIMATORS:-100}
+      SEED: ${SEED:-42}
+    volumes:
+      - models:/models                       # writes model_vN + latest pointer
+    restart: "no"                            # one-shot job
+
+  api:
+    build: ./api
+    ports:
+      - "${API_PORT:-8000}:8000"
+    environment:
+      MODEL_DIR: /models
+      DATABASE_URL: postgresql://${POSTGRES_USER:-mlops}:${POSTGRES_PASSWORD:-mlops}@db:5432/${POSTGRES_DB:-predictions}
+    volumes:
+      - models:/models:ro                    # API only reads models
+    depends_on:
+      db:
+        condition: service_healthy
+      trainer:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  models:
+  pgdata:
