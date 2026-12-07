@@ -1,0 +1,8 @@
+{
+  "name": "iris-linear-demo",
+  "version": "1",
+  "description": "Toy linear model used to demo artifact delivery. Not trained.",
+  "features": ["sepal_length", "sepal_width", "petal_length", "petal_width"],
+  "weights": [0.41, -1.46, 2.26, 1.03],
+  "bias": -0.25
+}

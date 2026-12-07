@@ -1,0 +1,24 @@
+# Provider plugins downloaded by `terraform init`
+**/.terraform/
+
+# State files (can contain secrets)
+*.tfstate
+*.tfstate.*
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Variable files (often hold credentials)
+*.tfvars
+*.tfvars.json
+
+# Plan output files
+*.tfplan
+tfplan
+
+# Service account keys
+*-key.json
+
+# The repo-root .gitignore ignores *.json; Lab 2 needs its sample model committed.
+!GCP/Lab2_ML_Artifacts/model/model.json

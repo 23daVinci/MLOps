@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is gitignored.
+project_id = "your-project-id"
+
+# Optional overrides
+# region      = "us-central1"
+# zone        = "us-central1-a"
+# bucket_name = "my-unique-model-bucket"
